@@ -6,6 +6,11 @@ import pandas as pd
 import time
 import plotly.express as px
 
+if not st.session_state.get("authenticated") or st.session_state.get("club") != "Students' Union":
+    st.error("Unauthorized access. Please log in as Students' Union.")
+    time.sleep(2)
+    st.switch_page("app.py")
+
 login = open("login.json", "r")
 data = json.load(login)
 login.close()
@@ -245,4 +250,5 @@ with edit_users:
 with st.bottom:
     leave = st.button("Logout")
     if leave:
+        st.session_state.clear()
         st.switch_page("app.py")

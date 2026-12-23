@@ -22,6 +22,8 @@ if submit:
     f.write(club)
     if pwd == data[club]:
         st.success("Login successful")
+        st.session_state["authenticated"] = True
+        st.session_state["club"] = club
 
         if club != "Students' Union":
             st.switch_page("pages/club.py")

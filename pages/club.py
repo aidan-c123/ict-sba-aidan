@@ -187,4 +187,5 @@ with edit:
 with st.bottom:
     leave = st.button("Logout")
     if leave:
+        st.session_state.clear()
         st.switch_page("app.py")
