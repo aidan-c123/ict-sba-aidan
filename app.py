@@ -26,7 +26,11 @@ if submit:
         st.session_state["authenticated"] = True
         st.session_state["club"] = club
         time.sleep(2)
-        if club != "Students' Union":
+
+        if club is None:
+            st.error("Please insert club name.")
+
+        elif club != "Students' Union":
             st.switch_page("pages/club.py")
 
         else:
