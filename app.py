@@ -35,6 +35,8 @@ if submit and club is not None:
 
     else:
         st.error("Incorrect password")
+elif submit:
+    st.error("Please insert club name")
 
 
 f.close()
