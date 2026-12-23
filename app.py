@@ -19,7 +19,7 @@ st.write("Contact Students' Union if Forgotten Password")
 
 submit = st.button("Login")
 
-if submit:
+if submit and club is not None:
     f.write(club)
     if pwd == data[club]:
         st.success("Login successful")
@@ -27,10 +27,7 @@ if submit:
         st.session_state["club"] = club
         time.sleep(2)
 
-        if club is None:
-            st.error("Please insert club name.")
-
-        elif club != "Students' Union":
+        if club != "Students' Union":
             st.switch_page("pages/club.py")
 
         else:
