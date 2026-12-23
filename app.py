@@ -1,5 +1,6 @@
 import streamlit as st
 import json
+import time
 
 title = st.title("Club Financial Report")
 
@@ -24,7 +25,7 @@ if submit:
         st.success("Login successful")
         st.session_state["authenticated"] = True
         st.session_state["club"] = club
-
+        time.sleep(2)
         if club != "Students' Union":
             st.switch_page("pages/club.py")
 
