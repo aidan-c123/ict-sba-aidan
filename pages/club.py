@@ -99,7 +99,9 @@ with edit:
         if st.session_state.update_confirm and st.session_state.update_uuid:
             st.write("This is the record that will be updated:")
 
-            if copy[copy["UUID"] == st.session_state.update_uuid].empty:
+            preview = df[(df["Club"] == club) & (df["UUID"] == st.session_state.update_uuid)]
+
+            if preview.empty:
                 st.warning("No record found with that UUID")
                 update_clear = st.button("Clear")
                 if update_clear:
@@ -108,7 +110,7 @@ with edit:
                     st.rerun()
             else:
                 st.dataframe(
-                copy[copy["UUID"] == st.session_state.update_uuid],
+                preview,
                 hide_index=True,
                 column_config={
                     "UUID": st.column_config.Column(width=25),
@@ -122,7 +124,8 @@ with edit:
                     category = st.selectbox("Item Category", list(cat["Name"]), placeholder="Select category...", index = None)
                     expense_type = st.radio("Is this an income or expense?", ["Income", "Expense"], index=None, horizontal=True)
                     amount = st.number_input("Amount ($):", min_value=0.0, value=None)
-                    date = str(st.date_input("Date:", value = None))
+                    date_input = st.date_input("Date:", value = None)
+                    date = str(date_input) if date_input is not None else ""
                     update_confirm = st.form_submit_button("Confirm")
 
                 if update_confirm:
