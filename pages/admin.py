@@ -65,7 +65,7 @@ with club_summary:
     su_copy["Cumulative Expense"] = su_copy["Expense_Amt"].cumsum()
     su_copy["Cumulative Balance"] = su_copy["Cumulative Income"] - su_copy["Cumulative Expense"]
 
-    st.subheader("Student's Union Financial Summary")
+    st.subheader("Students' Union Financial Summary")
     total_income = su_copy[su_copy["Type"]=="Income"]["Amount"].sum()
     total_expense = su_copy[su_copy["Type"]=="Expense"]["Amount"].sum()
     st.write(f"Total income = {total_income}")
